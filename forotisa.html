@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Foro Escolar TISA</title>
+  <link rel="stylesheet" href="forotisa.css" />
+</head>
+<body>
+
+
+  <div id="portada" class="portada">
+  <div class="portada-contenido">
+    <h1>Bienvenido al Foro Escolar TISA</h1>
+    <p>Comparte tus ideas, reclamos y sugerencias ✨</p>
+  </div>
+</div>
+
+
+  <header>
+    <img src="forotisa.png" alt="TISA Logo" class="logo" />
+    <h1>Foro Escolar TISA</h1>
+  </header>
+
+  <nav class="main-nav">
+    <button class="nav-btn" data-section="reclamos" onclick="cambiarSeccion('reclamos')">Reclamos</button>
+    <button class="nav-btn" data-section="sugerencias" onclick="cambiarSeccion('sugerencias')">Sugerencias</button>
+    <button class="nav-btn" data-section="recomendaciones" onclick="cambiarSeccion('recomendaciones')">Recomendaciones</button>
+  </nav>
+
+  <main>
+    <!-- Sección Reclamos (activa por defecto) -->
+    <section class="composer active" id="seccion-reclamos">
+      <h2>Reclamos</h2>
+      <textarea placeholder="Escribe tu reclamo..."></textarea>
+      <div class="composer-actions">
+        <button class="btn publicar" onclick="publicarDesde('reclamos')">Publicar</button>
+      </div>
+      <div class="feed" id="feed-reclamos"></div>
+    </section>
+
+    <!-- Sección Sugerencias -->
+    <section class="composer" id="seccion-sugerencias">
+      <h2>Sugerencias</h2>
+      <textarea placeholder="Escribe tu sugerencia..."></textarea>
+      <div class="composer-actions">
+        <button class="btn publicar" onclick="publicarDesde('sugerencias')">Publicar</button>
+      </div>
+      <div class="feed" id="feed-sugerencias"></div>
+    </section>
+
+    <!-- Sección Recomendaciones -->
+    <section class="composer" id="seccion-recomendaciones">
+      <h2>Recomendaciones</h2>
+      <textarea placeholder="Escribe tu recomendación..."></textarea>
+      <div class="composer-actions">
+        <button class="btn publicar" onclick="publicarDesde('recomendaciones')">Publicar</button>
+      </div>
+      <div class="feed" id="feed-recomendaciones"></div>
+    </section>
+  </main>
+
+  <!-- Modo administrador en el footer -->
+  <footer>
+    <div class="admin-section">
+      <button id="adminBtn" class="btn small" onclick="activarAdmin()">🔐 Administrador</button>
+    </div>
+  </footer>
+
+  <script src="forotisa.js"></script>
+</body>
+</html>

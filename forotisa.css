@@ -1,0 +1,235 @@
+/* ====== Paleta Turquesa Celeste ====== */
+:root {
+  --color-principal: #0a9396;         /* Turquesa oscuro */
+  --color-secundario: #94d2bd;        /* Verde menta suave */
+  --color-hover: #52b788;             /* Hover más brillante */
+  --color-publicar: #00b4d8;          /* Celeste fuerte */
+  --color-publicar-hover: #0077b6;    /* Celeste oscuro */
+  --color-textarea-fondo: #e0fbfc;
+  --color-boton-eliminar: #e63946;
+  --color-fondo: #f4fdfd;
+}
+
+/* ====== Estilos Base ====== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background: var(--color-fondo);
+  scroll-behavior: smooth;
+  overflow-y: auto;
+  font-size: 16px;
+}
+
+/* ====== Header ====== */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: var(--color-principal);
+  padding: 40px 20px;
+  border-radius: 0 0 20px 20px;
+  color: white;
+}
+
+.logo {
+  width: 100px;
+  height: auto;
+  position: absolute;
+  left: 20px;
+}
+
+/* ====== Navegación ====== */
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px;
+}
+
+.nav-btn {
+  background: var(--color-secundario);
+  border: none;
+  border-radius: 20px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: var(--color-hover);
+  color: white;
+}
+
+/* ====== Secciones de Comentarios ====== */
+.composer {
+  display: none;
+  width: 60%;
+  margin: 20px auto;
+}
+
+.composer.active {
+  display: block;
+}
+
+textarea {
+  width: 100%;
+  height: 80px;
+  border-radius: 10px;
+  padding: 10px;
+  background: var(--color-textarea-fondo);
+  border: 1px solid #ccc;
+  font-size: 16px;
+  resize: vertical;
+  margin-top: 10px;
+}
+
+.composer-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+/* ====== Botón Publicar ====== */
+.btn.publicar {
+  background: var(--color-publicar);
+  color: white;
+  padding: 8px 16px;
+  font-size: 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn.publicar:hover {
+  background: var(--color-publicar-hover);
+}
+
+/* ====== Feed de Comentarios ====== */
+.feed {
+  margin-top: 20px;
+}
+
+.comentario {
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+.reacciones {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.reacciones button {
+  border: none;
+  padding: 5px 10px;
+  border-radius: 12px;
+  background: #eee;
+  cursor: pointer;
+}
+
+.reacciones button:hover {
+  background: #ddd;
+}
+
+/* ====== Botón Eliminar (Admin) ====== */
+.del-btn {
+  background: var(--color-boton-eliminar);
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  float: right;
+}
+
+/* ====== Footer con botón de administrador ====== */
+footer {
+  margin-top: 40px;
+  text-align: center;
+  padding: 20px;
+}
+
+.admin-section button {
+  background: #ffb703;
+  color: black;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.admin-section button:hover {
+  background: #faa307;
+}
+
+.admin-section button.active-admin {
+  background: #fb8500;
+  color: white;
+}
+
+.reacciones button.reaccion-activa {
+  background: var(--color-hover);
+  color: white;
+  font-weight: bold;
+}
+
+
+/* ====== Portada de bienvenida ====== */
+.portada {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #6dd3d6, #28a758); /* verde-azul suave */
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 1;
+  transition: opacity 1.5s ease;
+}
+
+.portada.oculta {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.portada-contenido {
+  text-align: center;
+  animation: fadeIn 2s ease;
+}
+
+.portada h1 {
+  font-size: 2.5em;
+  margin-bottom: 0.5em;
+}
+
+.portada p {
+  font-size: 1.2em;
+  opacity: 0.8;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
